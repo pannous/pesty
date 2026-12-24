@@ -81,7 +81,7 @@ struct BarView: View {
             moreMenu
         }
         .padding(.horizontal, 18)
-        .frame(height: 56)
+        .frame(height: Theme.topBarHeight)
     }
 
     private var syncButton: some View {
@@ -226,8 +226,8 @@ struct BarView: View {
                     }
                 }
                 .padding(.horizontal, Theme.cardStripHorizontalPadding)
-                .padding(.top, 10)
-                .padding(.bottom, 26)
+                .padding(.top, Theme.cardStripTopPadding)
+                .padding(.bottom, Theme.cardStripBottomPadding)
                 .animation(.spring(response: 0.34, dampingFraction: 0.8), value: store.visibleItems.count)
                 .id(Self.stripStartID)
             }

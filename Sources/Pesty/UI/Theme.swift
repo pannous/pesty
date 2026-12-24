@@ -2,7 +2,10 @@ import SwiftUI
 
 enum Theme {
     static let cardWidth: CGFloat = 215
-    static let cardSpacing: CGFloat = 28
+    static let cardSpacing: CGFloat = 22
+    static let topBarHeight: CGFloat = 46
+    static let cardStripTopPadding: CGFloat = 7
+    static let cardStripBottomPadding: CGFloat = 10
     static let cornerRadius: CGFloat = 16
     static let cardCorner: CGFloat = 19
     static let headerHeight: CGFloat = 68
@@ -15,7 +18,7 @@ enum Theme {
     static let selectedCardRing: CGFloat = 6
     // Leave 43 pt beyond the selected-card ring at either strip edge while
     // preserving the ScrollView's normal clipping behavior.
-    static let cardStripHorizontalPadding: CGFloat = selectedCardRing + 43
+    static let cardStripHorizontalPadding: CGFloat = selectedCardRing + 22
 
     static let chromeTextPrimary = Color.white.opacity(0.95)
     static let chromeTextSecondary = Color.white.opacity(0.55)
