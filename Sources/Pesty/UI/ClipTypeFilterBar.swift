@@ -4,9 +4,7 @@ import SwiftUI
 /// strip to a single `ClipType`, which is the fastest answer to "where is that
 /// screenshot I copied?".
 ///
-/// It lives in its own row under the top chrome rather than inside it, so the
-/// search field, pinboard tabs, bulk-delete and undo controls keep the widths
-/// they had. Like the pinboard tabs it scrolls horizontally on narrow displays.
+/// It shares the top chrome's scrolling row with the pinboard tabs.
 struct ClipTypeFilterBar: View {
     @Bindable private var store = ClipboardStore.shared
 
@@ -18,8 +16,7 @@ struct ClipTypeFilterBar: View {
         // Counts are computed once per body evaluation; each chip reads from
         // this dictionary instead of recomputing the whole collection.
         let counts = store.typeCounts
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
+        return HStack(spacing: 6) {
                 ClipTypeFilterChip(
                     title: String(localized: "All Types"),
                     icon: "line.3.horizontal.decrease.circle",
@@ -54,11 +51,7 @@ struct ClipTypeFilterBar: View {
                         store.typeFilter = store.typeFilter == type ? nil : type
                     }
                 }
-            }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 3)
         }
-        .frame(height: 32)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Content type filter")
         .accessibilityValue(filterDescription)

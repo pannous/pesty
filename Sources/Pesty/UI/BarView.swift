@@ -23,7 +23,6 @@ struct BarView: View {
         .overlay(alignment: .top) {
             VStack(spacing: 0) {
                 topBar
-                ClipTypeFilterBar()
                 strip
             }
         }
@@ -63,8 +62,15 @@ struct BarView: View {
             if settings.iCloudSync { syncButton }
             #endif
             searchIndicator
-            PinboardTabs()
-                .layoutPriority(1)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 14) {
+                    PinboardTabs()
+                    Divider().frame(height: 20)
+                    ClipTypeFilterBar()
+                }
+                .padding(.vertical, 3)
+            }
+            .layoutPriority(1)
             Spacer(minLength: 8)
             if store.multiSelectedIDs.count > 1 {
                 bulkDeleteButton

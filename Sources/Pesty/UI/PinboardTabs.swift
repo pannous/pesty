@@ -4,8 +4,7 @@ struct PinboardTabs: View {
     @Bindable private var store = ClipboardStore.shared
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+        HStack(spacing: 8) {
                 pill(title: String(localized: "Clipboard"),
                      dot: nil,
                      icon: "clock",
@@ -39,7 +38,6 @@ struct PinboardTabs: View {
                 }
                 .buttonStyle(.plain)
                 .help("New Pinboard")
-            }
         }
     }
 
