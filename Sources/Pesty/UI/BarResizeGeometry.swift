@@ -3,7 +3,7 @@ import CoreGraphics
 /// Pure sizing rules shared by the Paste Bar's persisted preference and its
 /// live-resize interaction.
 enum BarResizeGeometry {
-    static let defaultHeight = 250.0
+    static let defaultHeight = 340.0
     static let minimumHeight = 220.0
     static let maximumHeight = 720.0
 

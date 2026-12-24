@@ -400,7 +400,7 @@ final class Settings {
             Keys.deletePermanently: false,
             Keys.ignoredSourceAppBundleIDs: [],
             Keys.barHeight: BarResizeGeometry.defaultHeight,
-            Keys.showBarResizeHandle: false,
+            Keys.showBarResizeHandle: true,
             Keys.showMenuBarIcon: true,
             Keys.onboarded: false,
             Keys.iCloudSync: false,

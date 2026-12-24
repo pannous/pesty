@@ -13,13 +13,13 @@ protocol BarResizeHandleResponder: AnyObject {
     var isTrackingDrag: Bool { get }
 }
 
-/// A compact drag target for resizing the Paste Bar vertically.
+/// The Paste Bar's whole top edge, a drag target for resizing it vertically.
 ///
 /// Drag callbacks use AppKit's global screen coordinate space so the owner can
 /// keep its resize geometry independent of the handle's position in SwiftUI.
 @MainActor
 struct BarResizeHandle: View {
-    private static let size = NSSize(width: 42, height: 14)
+    static let height: CGFloat = 10
 
     private let accessibilityValue: CGFloat?
     private let onBegin: (NSPoint) -> Void
@@ -53,7 +53,8 @@ struct BarResizeHandle: View {
                 onEnd: onEnd,
                 onCancel: onCancel,
                 onAccessibilityAdjustment: onAccessibilityAdjustment))
-        .frame(width: Self.size.width, height: Self.size.height)
+        .frame(maxWidth: .infinity)
+        .frame(height: Self.height)
     }
 }
 
@@ -97,12 +98,14 @@ private final class BarResizeHandleView: NSView, BarResizeHandleResponder {
     // only become one for the duration of a drag (mouseDown sets the flag
     // before asking the window for focus).
     override var acceptsFirstResponder: Bool { isTrackingDrag }
-    override var intrinsicContentSize: NSSize { NSSize(width: 42, height: 14) }
+    override var intrinsicContentSize: NSSize {
+        NSSize(width: NSView.noIntrinsicMetric, height: BarResizeHandle.height)
+    }
 
     init(callbacks: Callbacks, accessibilityValue: CGFloat?) {
         self.callbacks = callbacks
         accessibilityHeight = accessibilityValue
-        super.init(frame: NSRect(x: 0, y: 0, width: 42, height: 14))
+        super.init(frame: .zero)
 
         setAccessibilityElement(true)
         setAccessibilityRole(.slider)
