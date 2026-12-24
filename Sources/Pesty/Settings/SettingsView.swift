@@ -130,6 +130,7 @@ private struct GeneralSettings: View {
             Section("Behavior") {
                 #if !MAS
                 Toggle("Paste directly into the active app", isOn: $settings.pasteDirectly)
+                Toggle("MacPaste: copy on select, paste Claude dictation", isOn: $settings.macPaste)
                 #endif
                 Toggle("Ignore passwords (concealed clips)", isOn: $settings.ignoreConcealed)
                 Toggle("Promote pasted clips to the top of history", isOn: $settings.promoteOnPaste)

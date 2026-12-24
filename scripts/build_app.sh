@@ -31,8 +31,12 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 # Without this, each release build only carries Swift's per-binary linker
 # signature (a changing CDHash), which makes macOS ask for Accessibility again.
 echo "==> Signing $APP"
-/usr/bin/codesign --force --sign - --identifier com.greycorelabs.pesty \
-  -r='designated => identifier "com.greycorelabs.pesty"' "$APP"
+if [[ -n "${SIGN_IDENTITY:-}" ]]; then
+  /usr/bin/codesign --force --sign "$SIGN_IDENTITY" --identifier com.greycorelabs.pesty "$APP"
+else
+  /usr/bin/codesign --force --sign - --identifier com.greycorelabs.pesty \
+    -r='designated => identifier "com.greycorelabs.pesty"' "$APP"
+fi
 
 echo "==> Built $APP"
 /usr/bin/file "$APP/Contents/MacOS/Pesty"

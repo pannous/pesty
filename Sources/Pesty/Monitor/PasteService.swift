@@ -160,7 +160,7 @@ enum PasteService {
             return
         }
         target.activate()
-        waitForFrontmost(target, attempts: 20) { sendCommandV() }
+        waitForFrontmost(target, attempts: 20) { sendCommandKey(kVK_ANSI_V) }
         #endif
     }
 
@@ -221,7 +221,7 @@ enum PasteService {
         // instead of landing there.
         waitForFrontmost(app, attempts: 20) {
             guard generation == sequenceGeneration else { return }
-            sendCommandV()
+            sendCommandKey(kVK_ANSI_V)
             guard !rest.isEmpty else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + sequenceInterval) {
                 pasteNext(of: rest, into: app, monitor: monitor, generation: generation)
@@ -242,11 +242,11 @@ enum PasteService {
         }
     }
 
-    private static func sendCommandV() {
+    static func sendCommandKey(_ keyCode: Int) {
         let src = CGEventSource(stateID: .combinedSessionState)
-        let v = CGKeyCode(kVK_ANSI_V)
-        guard let down = CGEvent(keyboardEventSource: src, virtualKey: v, keyDown: true),
-              let up = CGEvent(keyboardEventSource: src, virtualKey: v, keyDown: false) else { return }
+        let key = CGKeyCode(keyCode)
+        guard let down = CGEvent(keyboardEventSource: src, virtualKey: key, keyDown: true),
+              let up = CGEvent(keyboardEventSource: src, virtualKey: key, keyDown: false) else { return }
         down.flags = .maskCommand
         up.flags = .maskCommand
         down.post(tap: .cghidEventTap)

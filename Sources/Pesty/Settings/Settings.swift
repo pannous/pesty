@@ -205,6 +205,7 @@ final class Settings {
         static let launchAtLogin = "launchAtLogin"
         static let hideOnClickOutside = "hideOnClickOutside"
         static let pasteDirectly = "pasteDirectly"
+        static let macPaste = "macPaste"
         static let playSound = "playSound"
         static let playSoundOnCopy = "playSoundOnCopy"
         static let promoteOnPaste = "promoteOnPaste"
@@ -283,6 +284,15 @@ final class Settings {
         didSet { guard isLoaded else { return }; d.set(hideOnClickOutside, forKey: Keys.hideOnClickOutside) }
     }
 
+    var macPaste: Bool {
+        didSet {
+            guard isLoaded else { return }
+            d.set(macPaste, forKey: Keys.macPaste)
+            #if !MAS
+            MacPasteService.shared.setEnabled(macPaste)
+            #endif
+        }
+    }
     var pasteDirectly: Bool {
         didSet { guard isLoaded else { return }; d.set(pasteDirectly, forKey: Keys.pasteDirectly) }
     }
@@ -380,6 +390,7 @@ final class Settings {
             Keys.launchAtLogin: false,
             Keys.hideOnClickOutside: true,
             Keys.pasteDirectly: true,
+            Keys.macPaste: false,
             Keys.playSound: false,
             // Off by default, matching the paste sound: existing users
             // shouldn't gain a new audible behavior from an update.
@@ -409,6 +420,7 @@ final class Settings {
         launchAtLogin = d.bool(forKey: Keys.launchAtLogin)
         hideOnClickOutside = d.bool(forKey: Keys.hideOnClickOutside)
         pasteDirectly = d.bool(forKey: Keys.pasteDirectly)
+        macPaste = d.bool(forKey: Keys.macPaste)
         playSound = d.bool(forKey: Keys.playSound)
         playSoundOnCopy = d.bool(forKey: Keys.playSoundOnCopy)
         promoteOnPaste = d.bool(forKey: Keys.promoteOnPaste)

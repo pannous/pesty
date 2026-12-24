@@ -49,6 +49,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             name: NSApplication.didChangeScreenParametersNotification, object: nil)
 
         monitor.start()
+        #if !MAS
+        MacPasteService.shared.setEnabled(Settings.shared.macPaste)
+        #endif
 
         HotKeyCenter.shared.onTrigger = { [weak self] in self?.toggleBar() }
         HotKeyCenter.shared.start()
