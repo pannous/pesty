@@ -15,6 +15,15 @@ final class MacPasteRulesTests: XCTestCase {
         XCTAssertEqual(actions([(.mouseUp(clickCount: 2), 5)]), [.copy])
     }
 
+    func testPausedDoesNothingAndForgetsAPendingPaste() {
+        XCTAssertEqual(actions([(.dictationBarSeen, 10), (.clipboardChanged, 10.1)]), [])
+        rules.isPaused = true
+        XCTAssertEqual(actions([(.mouseDragged, 11), (.mouseUp(clickCount: 2), 11), (.tick, 12)]), [])
+        rules.isPaused = false
+        XCTAssertEqual(actions([(.tick, 13), (.mouseUp(clickCount: 1), 14)]), [])
+        XCTAssertEqual(actions([(.mouseUp(clickCount: 2), 15)]), [.copy])
+    }
+
     func testDictationCopyIsPastedOnceAfterADelay() {
         XCTAssertEqual(actions([(.dictationBarSeen, 10), (.clipboardChanged, 10.5), (.tick, 10.6)]), [])
         XCTAssertEqual(actions([(.tick, 10.9), (.tick, 11)]), [.paste])

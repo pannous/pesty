@@ -18,6 +18,10 @@ final class MacPasteService {
     private var eventMonitor: Any?
     private var lastChangeCount = 0
 
+    var isPaused = false {
+        didSet { rules.isPaused = isPaused }
+    }
+
     func setEnabled(_ enabled: Bool) {
         timer?.invalidate()
         timer = nil
@@ -26,6 +30,7 @@ final class MacPasteService {
         guard enabled else { return }
 
         rules = MacPasteRules()
+        rules.isPaused = isPaused
         lastChangeCount = NSPasteboard.general.changeCount
         PasteService.ensureAccessibility(prompt: true)
         let t = Timer(timeInterval: Self.pollInterval, repeats: true) { [weak self] _ in

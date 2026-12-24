@@ -209,6 +209,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func togglePestyPause() {
         monitor.togglePause()
+        #if !MAS
+        MacPasteService.shared.isPaused = monitor.isPaused
+        #endif
         pauseMenuItem?.title = monitor.isPaused ? String(localized: "Resume Pesty") : String(localized: "Pause Pesty")
         if let item = statusItem { updateStatusItemIcon(item) }
     }

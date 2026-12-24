@@ -25,12 +25,20 @@ struct MacPasteRules {
         case paste
     }
 
+    var isPaused = false {
+        didSet {
+            isDragging = false
+            pasteDueSince = nil
+        }
+    }
+
     private var isDragging = false
     private var dictationBarLastSeen = -TimeInterval.infinity
     private var lastCopyKey = -TimeInterval.infinity
     private var pasteDueSince: TimeInterval?
 
     mutating func handle(_ input: Input, at time: TimeInterval) -> Action? {
+        guard !isPaused else { return nil }
         switch input {
         case .mouseDragged:
             isDragging = true
