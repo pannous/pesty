@@ -12,8 +12,10 @@ enum Theme {
     static let fileIconSize: CGFloat = 64
 
     static let panelTint = Color.white.opacity(0.10)
-    static let cardBody = Color.white.opacity(0.94)
-    static let cardBorder = Color.black.opacity(0.12)
+    static let cardBody = adaptive(day: .init(white: 1, alpha: 0.94), night: .init(white: 0.15, alpha: 0.94))
+    static let cardBorder = cardInk(day: 0.12, night: 0.14)
+    static let checkerboardBase = adaptive(day: .init(white: 1, alpha: 1), night: .init(white: 0.22, alpha: 1))
+    static let checkerboardSquare = adaptive(day: .init(white: 0.87, alpha: 1), night: .init(white: 0.30, alpha: 1))
     static let selection = Color(red: 0.0, green: 0.478, blue: 1.0)
     static let selectedCardRing: CGFloat = 6
     // Leave 43 pt beyond the selected-card ring at either strip edge while
@@ -24,9 +26,9 @@ enum Theme {
     static let chromeTextSecondary = Color.white.opacity(0.55)
     static let chromeTextTertiary = Color.white.opacity(0.34)
 
-    static let cardTextPrimary = Color.black.opacity(0.82)
-    static let cardTextSecondary = Color.black.opacity(0.52)
-    static let cardTextTertiary = Color.black.opacity(0.34)
+    static let cardTextPrimary = cardInk(day: 0.82, night: 0.90)
+    static let cardTextSecondary = cardInk(day: 0.52, night: 0.60)
+    static let cardTextTertiary = cardInk(day: 0.34, night: 0.42)
 
     static let headerText = Color.white
     static let headerSubText = Color.white.opacity(0.78)
@@ -34,6 +36,18 @@ enum Theme {
     static let fieldBG = Color.white.opacity(0.09)
     static let pillBG = Color.white.opacity(0.10)
     static let pillSelected = Color.white.opacity(0.18)
+
+    /// Follows the system appearance, also while the bar is open.
+    private static func adaptive(day: NSColor, night: NSColor) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? night : day
+        })
+    }
+
+    /// Black on day cards, white on night cards.
+    private static func cardInk(day: CGFloat, night: CGFloat) -> Color {
+        adaptive(day: .init(white: 0, alpha: day), night: .init(white: 1, alpha: night))
+    }
 }
 
 extension Date {

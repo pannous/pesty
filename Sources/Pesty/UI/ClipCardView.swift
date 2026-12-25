@@ -436,7 +436,7 @@ private struct CheckerboardBackground: View {
 
     var body: some View {
         Canvas { context, size in
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white))
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Theme.checkerboardBase))
             let columns = Int(ceil(size.width / square))
             let rows = Int(ceil(size.height / square))
             for row in 0..<max(rows, 0) {
@@ -445,7 +445,7 @@ private struct CheckerboardBackground: View {
                                       y: CGFloat(row) * square,
                                       width: square,
                                       height: square)
-                    context.fill(Path(rect), with: .color(Color(white: 0.87)))
+                    context.fill(Path(rect), with: .color(Theme.checkerboardSquare))
                 }
             }
         }
